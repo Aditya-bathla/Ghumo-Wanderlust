@@ -1,0 +1,116 @@
+
+<style>
+    .search-btn {
+        background-color: #fe424d;
+        color: white;
+        border-radius: 25px;
+        padding: 0 1rem;
+        white-space: nowrap;
+    }
+
+    .search-btn:hover {
+        background-color: #fe424d;
+        color: white;
+    }
+
+    .search-btn i {
+        margin-right: 5px;
+    }
+
+    .search-inp {
+        border-radius: 25px;
+        padding: 0.5rem 1.5rem;
+        font-size: 0.85rem;
+        min-width: 0;
+    }
+
+    .search-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        max-width: 550px;
+        margin: 0 25px;
+    }
+
+    .navbar-brand {
+        flex-shrink: 0;
+    }
+
+    .navbar-toggler {
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 767px) {
+        .search-form {
+            margin: 0 10px;
+        }
+
+        .search-btn {
+            padding: 8px 12px;
+        }
+
+        .search-btn i {
+            margin: 0;
+        }
+
+        .search-btn {
+            font-size: 0;
+        }
+
+        .search-btn i {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/listings">
+            <i class="fa-regular fa-compass"></i>
+        </a>
+
+        <form class="search-form" role="search" action="/listings" method="GET">
+            <input
+                class="form-control search-inp"
+                type="search"
+                name="search"
+                placeholder="Search destinations"
+                aria-label="Search"
+            >
+            <button class="btn search-btn" type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+            </button>
+        </form>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+            </div>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/listings/new">Airbnb your home</a>
+
+                <% if(!currUser) { %>
+                    <a class="nav-link" href="/signup"><b>Signup</b></a>
+                    <a class="nav-link" href="/login"><b>Log in</b></a>
+                <% } %>
+
+                <% if(currUser) { %>
+                    <a class="nav-link" href="/logout"><b>Log out</b></a>
+                <% } %>
+            </div>
+
+        </div>
+
+    </div>
+</nav>

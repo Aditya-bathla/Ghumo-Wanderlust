@@ -1,0 +1,268 @@
+<% layout("/layouts/boilerplate") %>
+    <style>
+        /* #filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter {
+            text-align: center;
+            margin-top: 2rem;
+            margin-right: 2rem;
+            opacity: 0.7;
+        }
+
+        .filter:hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .filter p {
+            font-size: 0.8rem;
+        }
+
+        .tax-info{
+            display: none;
+        }
+
+        .tax-toggle {
+            border: 1px solid black;
+            border-radius: 1rem;
+            padding: 1rem;
+            height: 3.25rem;
+            margin-left: 2rem;
+            display: flex;
+            align-items: center;
+        } */
+
+
+#filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+/* Individual category */
+.filter {
+    text-decoration: none;
+    color: #222;
+    text-align: center;
+    flex: 0 0 auto;
+    margin: 0;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.filter:hover {
+    opacity: 1;
+    color: #fe424d;
+}
+
+.filter.active {
+    opacity: 1;
+    color: #fe424d;
+    border-bottom: 2px solid #fe424d;
+}
+
+.filter i {
+    font-size: 1.2rem;
+}
+
+.filter p {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* Tax toggle */
+.tax-toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    padding: 0.8rem 1rem;
+    min-height: 3.25rem;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.tax-toggle label {
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.tax-info {
+    display: none;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    #filters {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        gap: 1.5rem;
+        padding: 0.5rem 0;
+    }
+
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tax-toggle {
+        margin-left: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    #filters {
+        flex-wrap: wrap;
+        overflow: visible;
+        justify-content: flex-start;
+        gap: 1.2rem;
+    }
+
+    .filter {
+        min-width: 60px;
+    }
+
+    .tax-toggle {
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+}
+
+    </style>
+    <!-- <h3>All Listings</h3> -->
+<div id="filters">
+
+    <a href="/listings<%= search ? '?search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= !category ? 'active' : '' %>">
+        <div><i class="fa-solid fa-globe"></i></div>
+        <p>All</p>
+    </a>
+
+    <a href="/listings?category=Trending<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Trending' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+    </a>
+
+    <a href="/listings?category=Rooms<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Rooms' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+    </a>
+
+    <a href="/listings?category=Iconic%20Cities<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Iconic Cities' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconic Cities</p>
+    </a>
+
+    <a href="/listings?category=Mountains<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Mountains' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+    </a>
+
+    <a href="/listings?category=Castles<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Castles' ? 'active' : '' %>">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castles</p>
+    </a>
+
+    <a href="/listings?category=Amazing%20Pools<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Amazing Pools' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing Pools</p>
+    </a>
+
+    <a href="/listings?category=Camping<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Camping' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>Camping</p>
+    </a>
+
+    <a href="/listings?category=Farms<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Farms' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-building-wheat"></i></div>
+        <p>Farms</p>
+    </a>
+
+    <a href="/listings?category=Arctic<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Arctic' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+        <p>Arctic</p>
+    </a>
+
+    <a href="/listings?category=Domes<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Domes' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-mosque"></i></div>
+        <p>Domes</p>
+    </a>
+
+    <a href="/listings?category=Boats<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+       class="filter <%= category === 'Boats' ? 'active' : '' %>">
+        <div><i class="fa-solid fa-ship"></i></div>
+        <p>Boats</p>
+    </a>
+
+    <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault" role="switch" />
+            <label class="form-check-label" for="flexSwitchCheckDefault">
+                Display total after taxes
+            </label>
+        </div>
+    </div>
+
+</div>
+
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1 mt-3">
+        <% for(let listing of allListings) { %>
+            <a href="/listings/<%=listing._id%>" class="listing-link">
+                <div class="card listing-card col">
+                    <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image" style="height:20rem">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b>
+                                <%= listing.title %>
+                            </b> <br>
+                            &#8377;<%= listing.price ? listing.price.toLocaleString("en-In") : "N/A" %> /night
+                            <i class="tax-info"> &nbsp; &nbsp;+18 GST</i>
+                        </p>
+                    </div>
+                </div>
+            </a>
+            <% } %>
+    </div>
+
+<script>
+    let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+
+    taxSwitch.addEventListener("change", () => {
+        let prices = document.getElementsByClassName("listing-price");
+        let taxInfo = document.getElementsByClassName("tax-info");
+
+        for (let price of prices) {
+            let originalPrice = Number(price.innerText.replace(/,/g, ""));
+
+            if (taxSwitch.checked) {
+                price.innerText = (originalPrice * 1.18).toLocaleString("en-IN");
+            } else {
+                price.innerText = originalPrice.toLocaleString("en-IN");
+            }
+        }
+
+        for (let info of taxInfo) {
+            info.style.display = taxSwitch.checked ? "inline" : "none";
+        }
+    });
+</script>
